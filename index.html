@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pleiades</title>
+  <meta name="description" content="Pleiades is a real-time social platform for servers, DMs, global feed, LFG, news, and events." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="canonical" href="https://www.pleiades.chat/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pleiades" />
+  <meta property="og:description" content="Real-time communities, direct messages, LFG, announcements, and event feeds in one place." />
+  <meta property="og:url" content="https://www.pleiades.chat/" />
+  <meta property="og:image" content="https://www.pleiades.chat/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pleiades" />
+  <meta name="twitter:description" content="Real-time communities, direct messages, LFG, announcements, and event feeds in one place." />
+  <meta name="twitter:image" content="https://www.pleiades.chat/og-image.png" />
+  <meta name="twitter:image:alt" content="Pleiades" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Pleiades",
+      "url": "https://www.pleiades.chat/",
+      "description": "A real-time social platform for communities, messaging, LFG, news, and events."
+    }
+  </script>
+  <script>
+    if (typeof global === 'undefined') {
+      window.global = window;
+    }
+    if (typeof process === 'undefined') {
+      window.process = {
+        env: {},
+        argv: [],
+        version: '',
+        versions: {},
+        browser: true,
+        platform: 'browser',
+        cwd: function () { return '/'; },
+        nextTick: function (cb) { Promise.resolve().then(cb); }
+      };
+    }
+  </script>
+</head>
+
+<body style="background-color: #000000;">
+  <div id="root"></div>
+  <noscript>
+    Pleiades requires JavaScript to run. Please enable JavaScript in your browser.
+  </noscript>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

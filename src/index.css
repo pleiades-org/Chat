@@ -1,0 +1,470 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==================== THEME VARIABLES ==================== */
+:root {
+  /* Default: Dark (OLED) theme - Professional */
+  --oled-bg: #000000;
+  --oled-surface: #000000;
+  /* Zinc 950 - Flattened */
+  --oled-border: #27272a;
+  /* Zinc 800 */
+  --text-primary: #f4f4f5;
+  /* Zinc 100 */
+  --text-secondary: #a1a1aa;
+  /* Zinc 400 */
+  --text-muted: #52525b;
+  /* Zinc 600 */
+  --accent: #3b82f6;
+  /* Blue 500 - Professional yet vibrant */
+  --accent-hover: #2563eb;
+  /* Blue 600 */
+  --success: #22c55e;
+  /* Green 500 */
+  --warning: #eab308;
+  /* Yellow 500 */
+  --error: #ef4444;
+  /* Red 500 */
+}
+
+[data-theme="dark"] {
+  --oled-bg: #000000;
+  --oled-surface: #000000;
+  --oled-border: #27272a;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #52525b;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --success: #22c55e;
+  --warning: #eab308;
+  --error: #ef4444;
+}
+
+[data-theme="medium"] {
+  --oled-bg: #212121;
+  /* Discord Dark Background */
+  --oled-surface: #212121;
+  /* Discord Dark Surface - Flattened */
+  --oled-border: #313131;
+  /* Darker border */
+  --text-primary: #ffffff;
+  --text-secondary: #dbdbdb;
+  --text-muted: #949ba4;
+  --accent: #5865F2;
+  /* Discord Blurple */
+  --accent-hover: #4752c4;
+  --success: #23a559;
+  --warning: #f0b232;
+  --error: #da373c;
+}
+
+[data-theme="light"] {
+  --oled-bg: #ffffff;
+  --oled-surface: #ffffff;
+  /* Slate 50 - Flattened */
+  --oled-border: #e2e8f0;
+  /* Slate 200 */
+  --text-primary: #0f172a;
+  /* Slate 900 */
+  --text-secondary: #64748b;
+  /* Slate 500 */
+  --text-muted: #94a3b8;
+  /* Slate 400 */
+  --accent: #2563eb;
+  /* Blue 600 */
+  --accent-hover: #1d4ed8;
+  /* Blue 700 */
+  --success: #16a34a;
+  /* Green 600 */
+  --warning: #ca8a04;
+  /* Yellow 600 */
+  --error: #dc2626;
+  /* Red 600 */
+}
+
+[data-theme="offwhite"] {
+  --oled-bg: #fdfbf7;
+  /* Warm Paper */
+  --oled-surface: #fdfbf7;
+  /* Warm Paper - Flattened */
+  --oled-border: #e6e2d8;
+  /* Warm border */
+  --text-primary: #2c2925;
+  /* Warm dark grey */
+  --text-secondary: #57534e;
+  /* Warm mid grey */
+  --text-muted: #a8a29e;
+  /* Warm light grey */
+  --accent: #ea580c;
+  /* Burnt Orange - nice contrast with warm paper */
+  --accent-hover: #c2410c;
+  --success: #15803d;
+  /* Green 700 */
+  --warning: #a16207;
+  /* Yellow 700 */
+  --error: #b91c1c;
+  /* Red 700 */
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-oled-bg text-text-primary font-sans antialiased;
+    overflow: hidden;
+    overscroll-behavior: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* Keep scrollbars visually consistent across Chromium/Firefox/OperaGX. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--oled-border) var(--oled-bg);
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--oled-bg);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--oled-border);
+    border-radius: 4px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer utilities {
+  .landing-logo {
+    display: block;
+  }
+
+  .landing-logo-black {
+    display: none;
+  }
+
+  [data-theme="light"] .landing-logo-white,
+  [data-theme="offwhite"] .landing-logo-white {
+    display: none;
+  }
+
+  [data-theme="light"] .landing-logo-black,
+  [data-theme="offwhite"] .landing-logo-black {
+    display: block;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--oled-border) var(--oled-bg);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: var(--oled-bg);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--oled-border);
+    border-radius: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+
+  @keyframes mobile-sheet-up {
+    from {
+      transform: translateY(100%);
+      opacity: 0.95;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes mobile-drawer-left {
+    from {
+      transform: translateX(-20px);
+      opacity: 0.95;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes mobile-drawer-right {
+    from {
+      transform: translateX(20px);
+      opacity: 0.95;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .mobile-sheet-animate {
+    animation: mobile-sheet-up 0.2s ease-out;
+  }
+
+  .mobile-drawer-left-animate {
+    animation: mobile-drawer-left 0.18s ease-out;
+  }
+
+  .mobile-drawer-right-animate {
+    animation: mobile-drawer-right 0.18s ease-out;
+  }
+
+  @keyframes profile-popout-zoom {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .profile-popout-zoom {
+    animation: profile-popout-zoom 0.2s ease-out;
+    transform-origin: center;
+  }
+
+  /* Modal zoom-in (used by Settings and Server Settings modals) */
+  @keyframes modal-zoom-in {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .modal-zoom-in {
+    animation: modal-zoom-in 0.2s ease-out;
+    transform-origin: center;
+  }
+
+  @keyframes backdrop-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .backdrop-fade-in {
+    animation: backdrop-fade-in 0.15s ease-out;
+  }
+}
+
+/* ==================== EMOJI PICKER STYLING ==================== */
+.EmojiPickerReact {
+  --epr-bg-color: var(--oled-bg) !important;
+  --epr-category-label-bg-color: var(--oled-bg) !important;
+  --epr-hover-bg-color: var(--oled-surface) !important;
+  --epr-search-input-bg-color: var(--oled-surface) !important;
+  --epr-picker-border-color: var(--oled-border) !important;
+  --epr-category-icon-active-color: var(--accent) !important;
+  --epr-skin-tone-picker-menu-color: var(--oled-bg) !important;
+  --epr-search-input-text-color: var(--text-primary) !important;
+  --epr-text-color: var(--text-primary) !important;
+  --epr-header-text-color: var(--text-secondary) !important;
+
+  background: var(--oled-bg) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid var(--oled-border) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+.EmojiPickerReact .epr-search-container input {
+  background: var(--oled-surface) !important;
+  border: 1px solid var(--oled-border) !important;
+  border-radius: 0 !important;
+  color: var(--text-primary) !important;
+}
+
+.EmojiPickerReact .epr-search-container input:focus {
+  border-color: var(--accent) !important;
+  outline: none !important;
+}
+
+.EmojiPickerReact .epr-category-nav {
+  border-bottom: 1px solid var(--oled-border) !important;
+}
+
+.EmojiPickerReact .epr-emoji-category-label {
+  background: var(--oled-bg) !important;
+  color: var(--text-secondary) !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+.EmojiPickerReact .epr-preview {
+  border-top: 1px solid var(--oled-border) !important;
+  background: var(--oled-bg) !important;
+}
+
+.EmojiPickerReact button.epr-emoji:hover {
+  background: rgba(0, 209, 255, 0.15) !important;
+}
+
+.EmojiPickerReact ::-webkit-scrollbar {
+  width: 6px !important;
+}
+
+.EmojiPickerReact ::-webkit-scrollbar-track {
+  background: var(--oled-bg) !important;
+}
+
+.EmojiPickerReact ::-webkit-scrollbar-thumb {
+  background: var(--oled-border) !important;
+  border-radius: 3px !important;
+}
+
+.EmojiPickerReact ::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted) !important;
+}
+
+/* ==================== LINK EMBED STYLING ==================== */
+.link-embed {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.link-embed:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.link-embed-image {
+  transition: transform 0.3s ease;
+}
+
+.link-embed:hover .link-embed-image {
+  transform: scale(1.02);
+}
+
+/* YouTube embed play button animation */
+.youtube-play-btn {
+  transition: transform 0.2s ease;
+}
+
+.youtube-play-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Skeleton loading animation for embeds */
+@keyframes embed-shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.embed-skeleton {
+  background: linear-gradient(90deg,
+      var(--oled-surface) 0%,
+      var(--oled-border) 50%,
+      var(--oled-surface) 100%);
+  background-size: 200px 100%;
+  animation: embed-shimmer 1.5s infinite;
+}
+
+/* Line clamp utility for embed descriptions */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Responsive embed adjustments */
+@media (max-width: 640px) {
+  .link-embed {
+    max-width: 100% !important;
+  }
+}
+
+/* Spotify embed dark theme */
+iframe[src*="spotify.com"] {
+  border-radius: 8px;
+  opacity: 0.95;
+}
+
+iframe[src*="spotify.com"]:hover {
+  opacity: 1;
+}
+
+/* Twitch embed styling */
+iframe[src*="twitch.tv"] {
+  border-radius: 8px;
+}
+
+/* Twitter/X embed styling */
+.twitter-embed-container {
+  color-scheme: dark;
+}
+
+.twitter-embed-container .twitter-tweet {
+  margin: 0 !important;
+}
+
+.twitter-embed-container iframe {
+  border-radius: 12px !important;
+  max-width: 100% !important;
+}
+
+/* Force dark theme for Twitter embeds */
+.twitter-embed-container .twitter-tweet-rendered-with-cards {
+  background: transparent !important;
+}
